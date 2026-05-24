@@ -1,0 +1,13 @@
+{
+  "scanned": "2026-05-24",
+  "framework": "Vite 8 + React 19 + TanStack Router (file-based)",
+  "styling": "Tailwind v4 (@tailwindcss/vite)",
+  "tokenEntry": "packages/ui/src/styles/globals.css (@theme — Hallmark tokens)",
+  "fonts": "Inter Tight (display) + Inter (UI) + JetBrains Mono (mono), via index.html <link>",
+  "motion": "motion-cut (no framer-motion/gsap/motion); CSS transitions only",
+  "icons": "lucide-react",
+  "env": "@t3-oss/env-core, no required keys",
+  "preserved": ["framework", "Tailwind v4 setup", "@opus-downloader/ui cn helper", "loader component"],
+  "introduced": ["Hallmark token set (replaced shadcn neutral palette)", "Index-First app shell", "projects + clips views", "client-side download"],
+  "removed": ["shadcn neutral OKLCH tokens", "Better-T-Stack boilerplate (header, mode-toggle, theme-provider, ASCII route)"]
+}

@@ -1,0 +1,28 @@
+{
+  // Cloudflare Worker that serves the Opus Downloader SPA and proxies the Opus
+  // API (see ./worker/index.ts). Paths are relative to this file (apps/web).
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "opus-downloader",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2025-04-01",
+
+  // Static assets = the Vite build output. The Worker runs FIRST for every
+  // request (run_worker_first) so its security headers land on every response
+  // and `/api/opus/*` is proxied before the asset/SPA-fallback logic. Unknown
+  // client routes (e.g. /settings) resolve to index.html via the SPA fallback.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+
+  // Canonical URL. custom_domain auto-creates the DNS record + TLS cert, so the
+  // `bahrul.me` zone must exist in this Cloudflare account. No *.workers.dev URL
+  // is published (flip workers_dev to true if you want a fallback host).
+  "routes": [{ "pattern": "opus.bahrul.me", "custom_domain": true }],
+  "workers_dev": false,
+
+  // Lightweight request logging (no secrets are ever logged by the Worker).
+  "observability": { "enabled": true }
+}

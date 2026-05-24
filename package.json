@@ -22,7 +22,8 @@
     "dev": "turbo dev",
     "build": "turbo build",
     "check-types": "turbo check-types",
-    "dev:web": "turbo -F web dev"
+    "dev:web": "turbo -F web dev",
+    "deploy:web": "cd apps/web && bun run deploy"
   },
   "dependencies": {
     "@opus-downloader/env": "workspace:*",
@@ -31,6 +32,7 @@
   },
   "devDependencies": {
     "@opus-downloader/config": "workspace:*",
+    "@types/node": "^25.9.1",
     "turbo": "^2.8.12",
     "typescript": "catalog:"
   },

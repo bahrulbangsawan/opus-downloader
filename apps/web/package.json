@@ -8,13 +8,17 @@
     "build": "vite build",
     "serve": "vite preview",
     "start": "vite",
-    "check-types": "vite build && tsc --noEmit"
+    "check-types": "vite build && tsc --noEmit",
+    "deploy": "vite build && wrangler deploy",
+    "cf:preview": "vite build && wrangler dev"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
     "@opus-downloader/env": "workspace:*",
     "@opus-downloader/ui": "workspace:*",
     "@tailwindcss/vite": "^4.2.2",
+    "@tanstack/react-db": "^0.1.85",
+    "@tanstack/react-query": "^5.100.14",
     "@tanstack/react-router": "^1.168.22",
     "dotenv": "catalog:",
     "lucide-react": "^1.8.0",
@@ -32,9 +36,11 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "^6.0.1",
+    "agentation": "^3.0.2",
     "postcss": "^8.5.10",
     "tailwindcss": "^4.2.2",
     "typescript": "catalog:",
-    "vite": "^8.0.8"
+    "vite": "^8.0.8",
+    "wrangler": "^4.94.0"
   }
 }

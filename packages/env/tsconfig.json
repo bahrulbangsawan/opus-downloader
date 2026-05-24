@@ -1,0 +1,3 @@
+{
+  "extends": "@opus-downloader/config/tsconfig.base.json"
+}

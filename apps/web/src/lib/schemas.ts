@@ -80,10 +80,25 @@ export const rawClipSchema = z
   })
   .passthrough();
 
-/** Upstream envelope: clips arrive under a `data` array. */
+/**
+ * Upstream envelope: clips arrive under a `data` array.
+ *
+ * `/exportable-clips` returns EVERY clip in the project, including ones Opus is
+ * still rendering — those have no `uriForExport` yet. We validate each element
+ * resiliently: a clip that passes the strict per-clip schema (valid id + present
+ * https export URL) is kept; any clip that fails — not-yet-exported, or with a
+ * malformed/non-https URL — is DROPPED, not allowed to fail the whole list
+ * closed. One unfinished (or tampered) clip must never hide the dozens of valid,
+ * downloadable ones. Per-clip fail-closed is preserved, and `download.ts`
+ * re-validates the https allowlist before every fetch (defense in depth).
+ * The envelope itself stays strict: a non-array `data` is still rejected.
+ * [ASVS V2.2.6 — schema-validate · V12 — HTTPS-only]
+ */
 export const clipsResponseSchema = z
   .object({
-    data: z.array(rawClipSchema),
+    data: z
+      .array(rawClipSchema.nullable().catch(null))
+      .transform((clips) => clips.filter((clip): clip is RawClip => clip !== null)),
   })
   .passthrough();
 
